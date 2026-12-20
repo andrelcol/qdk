@@ -64,14 +64,25 @@ fn pauli_product() {
 }
 
 #[test]
-fn lowercase_prefixes_are_identifiers() {
+fn lowercase_pauli_targets_and_loss_identifier() {
     check(
         "x0 y1 z2 l3",
         &expect![[r#"
-            instruction_name(x0) [0-2]
-            instruction_name(y1) [3-5]
-            instruction_name(z2) [6-8]
+            pauli(x0) [0-2]
+            pauli(y1) [3-5]
+            pauli(z2) [6-8]
             instruction_name(l3) [9-11]"#]],
+    );
+}
+
+#[test]
+fn mixed_case_pauli_product() {
+    check(
+        "X0*z1",
+        &expect![[r#"
+            pauli(X0) [0-2]
+            star(*) [2-3]
+            pauli(z1) [3-5]"#]],
     );
 }
 
